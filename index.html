@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Indica que el documento usa la versión HTML5 -->
+
+<html lang="en">
+<!-- lang="en" establece que el idioma principal del contenido es inglés -->
+
+<head>
+    <!-- Contiene la configuración e información de la página -->
+
+    <meta charset="UTF-8">
+    <!-- Codificación UTF-8: permite usar caracteres especiales (acentos, ñ, emojis, etc.) -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Hace que la web sea responsive:
+         - width=device-width → se adapta al ancho del dispositivo
+         - initial-scale=1.0 → establece el zoom inicial -->
+
+    <link rel="stylesheet" href="styles.css">
+    <!-- Conecta la hoja de estilos externa (CSS) -->
+
+    <title>Porfolio Personal</title>
+    <!-- El texto que aparece en la pestaña del navegador -->
+</head>
+
+<body>
+    <!-- Aquí va todo el contenido visible de la página -->
+
+    <main>
+        <!-- Etiqueta semántica: indica el contenido principal -->
+
+        <!-- Navegación -->
+        <div class="navegacion">
+            <nav id="navbar" class="nav">
+                <!-- <nav> define un bloque de navegación con enlaces -->
+                <ol class="nav-list">
+                    <!-- Lista ordenada para el menú de navegación -->
+                    <li><a href="#welcome-section">Acerda de</a></li>
+                    <!-- Enlace que lleva a la sección "Acerca de" -->
+                    <li><a href="#projects">Trabajar</a></li>
+                    <!-- Enlace que lleva a la sección de proyectos -->
+                    <li><a href="#contact">Contacto</a></li>
+                    <!-- Enlace que lleva a la sección de contacto -->
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Sección de bienvenida -->
+        <div id="welcome-section" class="project-section">
+            <h1>Hola, soy Juan</h1>
+            <p>un desarrollador web</p>
+        </div>
+
+        <!-- Sección de proyectos -->
+        <div id="projects">
+            <h2 class="project-title">Estos son algunos de mis proyectos.</h2>
+
+            <div class="project-grid">
+                <!-- Grid de proyectos (cada uno con link, imagen y título) -->
+
+                <!-- Proyecto 1 -->
+                <a class="project-tile" href="https://juandavidgranados-fs.github.io/RevistaGrid/" target="_blank">
+                    <img class="project-img" src="revista.png" alt="imagenrevista">
+                    <p class="title-project">Revista</p>
+                </a>
+
+                <!-- Proyecto 2 -->
+                <a class="project-tile" href="https://juandavidgranados-fs.github.io/Ping-inoCss/" target="_blank">
+                    <img class="project-img" src="pingüino.png" alt="pingüino">
+                    <p class="title-project">Pingüino</p>
+                </a>
+
+                <!-- Proyecto 3 -->
+                <a class="project-tile" href="https://juandavidgranados-fs.github.io/City-Skyline/" target="_blank">
+                    <img class="project-img" src="City.png" alt="City">
+                    <p class="title-project">City</p>
+                </a>
+
+                <!-- Proyecto 4 -->
+                <a class="project-tile" href="https://juandavidgranados-fs.github.io/NoriaCSS/" target="_blank">
+                    <img class="project-img" src="Noria.png" alt="Noria">
+                    <p class="title-project">Noria</p>
+                </a>
+
+                <!-- Proyecto 5 (repetido) -->
+                <a class="project-tile" href="https://juandavidgranados-fs.github.io/RevistaGrid/" target="_blank">
+                    <img class="project-img" src="revista.png" alt="imagenrevista">
+                    <p class="title-project">Revista</p>
+                </a>
+
+                <!-- Proyecto 6 (repetido) -->
+                <a class="project-tile" href="https://juandavidgranados-fs.github.io/Ping-inoCss/" target="_blank">
+                    <img class="project-img" src="pingüino.png" alt="pingüino">
+                    <p class="title-project">Pingüino</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Sección de contacto -->
+        <div id="contact">
+            <div class="contact-header">
+                <h2>Trabajemos juntos...</h2>
+                <p>¿Tomamos un café?</p>
+            </div>
+
+            <div class="contac-links">
+                <!-- Enlaces a redes sociales y formas de contacto -->
+
+                <a class="contact-details btn" href="https://www.facebook.com/" target="_blank">Facebook</a>
+                <!-- target="_blank" → abre en nueva pestaña -->
+
+                <a id="profile-link" class="contact-details btn" href="https://github.com/JuanDavidGranados-FS" target="_blank">GitHub</a>
+
+                <a class="contact-details btn" href="https://x.com/" target="_blank">X</a>
+
+                <a class="contact-details btn " href="#" target="_blank">@Enviar un correo electronico</a>
+
+                <a class="contact-details btn" href="#" target="_blank">Llámame</a>
+            </div>
+        </div>
+
+        <!-- Pie de página -->
+        <footer>
+            <p>Este portafolio es practica, todos los proyectos presentados fueron realizadon en el curso de freecodecamp</p>
+            <p>@Creado para CodeCamp gratis.</p>
+        </footer>
+    </main>
+</body>
+
+</html>

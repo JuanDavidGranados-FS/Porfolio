@@ -1,0 +1,425 @@
+:root {
+    /* Variables CSS: valores reutilizables para colores/temas */
+    --main-white: #f0f0f0;
+    --main-red: #be3144;
+    --main-blue: #45567d;
+    --main-gray: #303841;
+}
+
+html {
+    /* Crea un "modelo" de caja más predecible: padding y border
+       se incluyen dentro del width/height declarados. */
+    box-sizing: border-box;
+    /* Truco común: 62.5% de 16px = 10px.
+       Así, 1rem ≈ 10px, 1.8rem ≈ 18px, etc. Facilita el cálculo mental. */
+    font-size: 62.5%;
+    /* Desplazamiento suave al navegar con enlaces internos (#id). */
+    scroll-behavior: smooth;
+}
+
+* {
+    /* Reset básico: elimina márgenes/paddings por defecto del navegador. */
+    margin: 0;
+    padding: 0;
+    /* Hereda el box-sizing del html para TODOS los elementos. */
+    box-sizing: border-box;
+}
+
+body {
+    /* Pila de fuentes: usa Times New Roman, si no, Times, etc.
+       (el "sans-serif" final no tiene mucho sentido con esta pila mixta). */
+    font-family: 'Times New Roman', Times, serif, sans-serif;
+    /* 1.8rem = ~18px con la base de 62.5%. */
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.4;
+    /* Color de texto por defecto del sitio. */
+    color: var(--main-white);
+}
+
+h1,
+h2 {
+    /* Fuente para títulos. */
+    font-family: sans-serif;
+    /* ⚠️ OJO: aquí debería ser font-weight, no font-size.
+       "font-size: 700" no tiene efecto válido. */
+    font-size: 700;
+    /* Centra el texto de los títulos. */
+    text-align: center;
+}
+
+h1 {
+    /* Tamaño grande para el título principal (≈ 60px). */
+    font-size: 6rem;
+}
+
+h2 {
+    /* Tamaño para subtítulos/secciones (≈ 42px). */
+    font-size: 4.2rem;
+}
+
+ol {
+    /* Quita numeración del <ol> para usarlo como menú. */
+    list-style: none;
+}
+
+a {
+    /* Enlaces sin subrayado y con color del tema. */
+    text-decoration: none;
+    color: var(--main-white);
+}
+
+img {
+    /* Evita espacios fantasmas bajo imágenes y
+       hace que se escalen al ancho del contenedor. */
+    display: block;
+    width: 100%;
+}
+
+
+/* =========================
+   NAVBAR (navegación fija)
+   ========================= */
+
+.nav {
+    display: flex;
+    /* Activa Flexbox para alinear interior. */
+    justify-content: flex-end;
+    /* Empuja el menú a la derecha. */
+    position: fixed;
+    /* Barra fija arriba al hacer scroll. */
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Ocupa todo el ancho de la ventana. */
+    background: var(--main-red);
+    /* Color de fondo del navbar. */
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+    /* Sutil sombra inferior. */
+    z-index: 10;
+    /* Asegura que quede por encima del contenido. */
+}
+
+.nav-list {
+    display: flex;
+    /* Ítems del menú en línea (horizontal). */
+    margin-right: 2rem;
+    /* Separación del borde derecho. */
+}
+
+.nav-list a {
+    display: block;
+    /* Hace clicable toda el área del enlace. */
+    font-size: 2.2rem;
+    /* ~22px */
+    padding: 2rem;
+    /* Área táctil grande y cómoda. */
+}
+
+.nav-list a:hover {
+    /* Efecto hover para feedback de interacción. */
+    background: var(--main-blue);
+}
+
+
+/* =========================
+   SECCIÓN DE BIENVENIDA
+   ========================= */
+
+#welcome-section {
+    display: flex;
+    /* Centrado con Flexbox. */
+    flex-direction: column;
+    /* Título arriba, subtítulo debajo. */
+    justify-content: center;
+    /* Centra verticalmente. */
+    align-items: center;
+    /* Centra horizontalmente. */
+    width: 100%;
+    height: 100vh;
+    /* Ocupa toda la altura visible. */
+    background-color: var(--main-gray);
+    /* Color base. */
+    /* Degradado superpuesto para dar profundidad. */
+    background-image: linear-gradient(62deg, #3a3d40 0%, #181719 100%);
+}
+
+#welcome-section>p {
+    /* Subtítulo/rol. */
+    font-size: 3rem;
+    /* ~30px */
+    font-weight: 200;
+    /* Peso fino. */
+    font-style: italic;
+    /* Cursiva. */
+    color: var(--main-red);
+    /* Color acento. */
+}
+
+
+/* =========================
+   PROYECTOS
+   ========================= */
+
+#projects {
+    text-align: center;
+    /* Padding vertical grande y horizontal ancho (desktop). */
+    padding: 10rem 20rem;
+    background: var(--main-blue);
+}
+
+.project-title {
+    max-width: 640px;
+    /* Limita el ancho del título. */
+    margin: 0 auto 6rem auto;
+    /* Centrado y separación inferior. */
+    border-bottom: 0.2rem solid var(--main-white);
+    /* Subrayado decorativo. */
+}
+
+.project-grid {
+    display: grid;
+    /* Activa CSS Grid: ideal para tarjetas. */
+    /* Crea columnas responsivas:
+       - repeat(auto-fit, ...): rellena con el máximo número de columnas que quepan
+       - minmax(320px, 1fr): cada columna nunca será menor a 320px y puede crecer hasta ocupar una fracción igual
+       Resultado: de 1 a N columnas, según el ancho disponible. */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-gap: 4rem;
+    /* Separación entre tarjetas (filas y columnas). */
+    width: 100%;
+    max-width: 1280px;
+    /* Evita líneas demasiado largas en pantallas enormes. */
+    margin: 0 auto;
+    /* Centra el grid. */
+    margin-bottom: 6rem;
+}
+
+.project-tile {
+    background: var(--main-gray);
+    /* ⚠️ OJO: la sintaxis correcta no lleva comas entre offsets.
+       Debería ser: box-shadow: 1px 1px 2px rgba(0,0,0,.5); */
+    box-shadow: 1px, 1px, 2px, rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+    /* Prefijos antiguos ya no son necesarios en la mayoría de navegadores
+       modernos, pero no hacen daño. */
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    -ms-border-radius: 2px;
+    -o-border-radius: 2px;
+}
+
+.title-project {
+    font-size: 2rem;
+    padding: 2rem 0.5rem;
+    /* Espaciado vertical con un poco de respiración lateral. */
+}
+
+.project-tile:hover .title-project {
+    /* Cambia el color del título al pasar por la tarjeta (hover en el contenedor). */
+    color: var(--main-red);
+}
+
+.project-img {
+    /* Altura = alto del contenedor menos el alto del título (aprox. 6.8rem). */
+    height: calc(100% - 6.8rem);
+    width: 100%;
+    /* Recorta/encaja la imagen sin deformarla,
+       rellenando el contenedor (posibles recortes). */
+    object-fit: cover;
+}
+
+
+/* Duplicado de .title-project (ya definido arriba).
+   Mantener uno solo para evitar inconsistencias. */
+
+.title-project {
+    font-size: 2rem;
+    padding: 2rem 0.5rem;
+}
+
+
+/* Botón genérico reutilizable */
+
+.btn {
+    display: inline-block;
+    /* Permite padding, tamaño y márgenes como caja. */
+    padding: 1rem 2rem;
+    border-radius: 2px;
+}
+
+.btn:hover {
+    background: var(--main-red);
+}
+
+
+/* =========================
+   CONTACTO
+   ========================= */
+
+#contact {
+    display: flex;
+    /* Centrado con Flexbox. */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 80vh;
+    /* Ocupa 80% del alto de la ventana. */
+    padding: 0 2rem;
+    background: var(--main-gray);
+}
+
+.contact-header>h2 {
+    font-size: 6rem;
+    /* Título grande en contacto. */
+}
+
+.contact-header>p {
+    font-style: italic;
+    /* Subtítulo en cursiva. */
+}
+
+.contac-links {
+    /* ⚠️ OJO: probable typo, debería ser ".contact-links".
+       Si cambias el nombre en HTML, recuerda actualizar aquí. */
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+    /* Permite que los enlaces bajen a la siguiente línea en pantallas pequeñas. */
+}
+
+.contact-details {
+    font-size: 2.4rem;
+    /* ~24px para legibilidad. */
+    text-shadow: 2px 2px 1px #1f1f1f;
+    /* Sombra para contraste en fondos oscuros. */
+    transition: transform 0.3s ease-out;
+    /* Animación suave al hacer hover. */
+}
+
+.contact-details:hover {
+    /* Sube/baja visualmente el botón para feedback. */
+    transform: translateY(8px);
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    font-weight: 300;
+    display: flex;
+    /* Alinea su contenido en línea. */
+    justify-content: space-evenly;
+    /* Espacio uniforme entre elementos. */
+    padding: 2rem;
+    background: var(--main-gray);
+    border-top: 4px solid var(--main-red);
+    /* Línea superior para separar del contenido. */
+}
+
+footer>p {
+    margin: 2rem;
+    /* Espaciado alrededor de cada párrafo. */
+}
+
+
+/* =========================
+   RESPONSIVE (Media Queries)
+   ========================= */
+
+
+/* "Medias quuary" → debería decir "Media query".
+   Se usan unidades em para que las reglas escalen con el tamaño base de fuente. */
+
+
+/* 28.75em ≈ 460px (con base 16px por convención del navegador) */
+
+@media (max-width: 28.75em) {
+    .nav {
+        justify-content: center;
+        /* Centra el menú en pantallas muy pequeñas. */
+    }
+    .nav-list {
+        margin: 0 1rem;
+        /* Reduce márgenes laterales para ganar espacio. */
+    }
+}
+
+
+/* 75em ≈ 1200px */
+
+@media (max-width: 75em) {
+    html {
+        /* Reduce ligeramente la base de rem para comprimir tipografías. */
+        font-size: 60%;
+    }
+}
+
+
+/* 61.25em ≈ 980px */
+
+@media (max-width: 61.25em) {
+    html {
+        /* Un paso más de reducción para tablets/pequeños laptops. */
+        font-size: 58%;
+    }
+}
+
+
+/* 28.75em ≈ 460px */
+
+@media (max-width: 28.75em) {
+    html {
+        /* Mínimo tamaño base en móviles muy pequeños. */
+        font-size: 55%;
+    }
+}
+
+
+/* Ajustes específicos para la sección de proyectos en pantallas angostas. */
+
+@media (max-width: 30.625em) {
+    /* ≈ 490px */
+    #projects {
+        padding: 6rem 1rem;
+        /* Reduce el padding horizontal para no “aplastar” el contenido. */
+    }
+    .project-grid {
+        grid-template-columns: 1fr;
+        /* Una sola columna: tarjetas en vertical. */
+    }
+}
+
+
+/* Reduce el h2 del contacto en móviles estrechos. */
+
+@media (max-width: 28.75em) {
+    .contact-header>h2 {
+        font-size: 4rem;
+    }
+}
+
+
+/* Duplicado: ya existe .contact-header > p arriba.
+   Mantener una sola definición para claridad. */
+
+.contact-header>p {
+    font-style: italic;
+}
+
+
+/* Footer en columna para móviles: mejor lectura y apilado. */
+
+@media (max-width: 28.75em) {
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
